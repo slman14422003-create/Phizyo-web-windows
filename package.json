@@ -1,0 +1,32 @@
+{
+  "name": "myphizyo-web",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/check.mjs",
+    "icons": "node scripts/icons.mjs",
+    "fonts": "python3 scripts/fonts.py",
+    "build:desktop": "node scripts/desktop-build.mjs",
+    "desktop": "npm run build:desktop && electron .",
+    "dist:win": "npm run build:desktop && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "description": "My Phizyo — clinical workspace for physiotherapists (web + Windows desktop)",
+  "author": {
+    "name": "Slman"
+  },
+  "main": "electron/main.cjs"
+}

@@ -1,0 +1,66 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: "1"   # web workflows do not need the Electron binary
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund --omit=optional
+      - run: npm run build
+      - run: npm test
+      - name: Bundle size summary
+        if: matrix.node == 22
+        run: |
+          {
+            echo "### Bundle size"
+            echo "| File | Size | Gzip |"
+            echo "|---|---|---|"
+            for f in dist/assets/*.js dist/assets/*.css dist/chunks/*.js; do
+              [ -f "$f" ] && echo "| ${f#dist/} | $(du -k "$f" | cut -f1) KB | $(gzip -9 -c "$f" | wc -c | awk '{printf "%.1f KB", $1/1024}') |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JSON and JS syntax
+        run: |
+          for f in data/*.json data/i18n/*.json manifest.webmanifest; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+          for f in js/*.js js/lazy/*.js sw.js build.mjs; do node --check "$f" || exit 1; done
+      - name: i18n key parity
+        run: |
+          node -e "
+          const fs=require('fs');const plural=/\.(zero|one|two|few|many|other)$/;
+          const L=['ar','en','fa','tr'].map(l=>{const d=JSON.parse(fs.readFileSync('data/i18n/'+l+'.json','utf8'));return [l,new Set(Object.keys(d).filter(k=>!(plural.test(k)&&k.replace(plural,'') in d)))]});
+          let bad=0;for(const [l,s] of L)for(const k of L[0][1])if(!s.has(k)){console.error(l+' missing '+k);bad++}
+          process.exit(bad?1:0)"
