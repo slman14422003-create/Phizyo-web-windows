@@ -11,7 +11,7 @@
     "fonts": "python3 scripts/fonts.py",
     "build:desktop": "node scripts/desktop-build.mjs",
     "desktop": "npm run build:desktop && electron .",
-    "dist:win": "npm run build:desktop && electron-builder --win"
+    "dist:win": "npm run build:desktop && electron-builder --win --publish never"
   },
   "devDependencies": {
     "electron": "22.3.27",

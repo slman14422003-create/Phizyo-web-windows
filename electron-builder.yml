@@ -46,3 +46,6 @@ nsis:
   uninstallerIcon: build/icon.ico
   installerHeaderIcon: build/icon.ico
   uninstallDisplayName: My Phizyo
+
+# منع النشر التلقائي (الإصدار يُنشر عبر خطوة action-gh-release في GitHub Actions)
+publish: null
