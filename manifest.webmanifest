@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "My Phizyo — Clinical Workspace",
+  "short_name": "My Phizyo",
+  "description": "Offline-first workspace for physiotherapists",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "categories": ["medical", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Add patient", "short_name": "Patient", "url": "./?action=add-patient", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Today", "short_name": "Today", "url": "./?action=today", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "New appointment", "short_name": "Appointment", "url": "./?action=add-appointment", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ],
+  "screenshots": []
+}
