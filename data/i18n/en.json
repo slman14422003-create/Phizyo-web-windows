@@ -1130,5 +1130,6 @@
  "pf.missing": "Not on this device",
  "pf.saved": "File saved to Downloads",
  "pf.count.one": "1 document",
- "pf.count.other": "{n} documents"
+ "pf.count.other": "{n} documents",
+ "pf.count": "{n} documents"
 }

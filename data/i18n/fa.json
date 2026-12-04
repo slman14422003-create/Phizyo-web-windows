@@ -1100,5 +1100,6 @@
  "pf.missing": "روی این دستگاه نیست",
  "pf.saved": "فایل ذخیره شد",
  "pf.count.one": "۱ سند",
- "pf.count.other": "{n} سند"
+ "pf.count.other": "{n} سند",
+ "pf.count": "{n} سند"
 }

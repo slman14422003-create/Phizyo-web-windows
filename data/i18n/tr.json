@@ -1100,5 +1100,6 @@
  "pf.missing": "Bu cihazda yok",
  "pf.saved": "Dosya kaydedildi",
  "pf.count.one": "1 belge",
- "pf.count.other": "{n} belge"
+ "pf.count.other": "{n} belge",
+ "pf.count": "{n} belge"
 }

@@ -1196,5 +1196,6 @@
  "pf.count.two": "مستندان",
  "pf.count.few": "{n} مستندات",
  "pf.count.many": "{n} مستنداً",
- "pf.count.other": "{n} مستند"
+ "pf.count.other": "{n} مستند",
+ "pf.count": "{n} مستند"
 }
