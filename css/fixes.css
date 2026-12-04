@@ -10,3 +10,6 @@ body{font-feature-settings:"kern","liga","calt";-webkit-font-smoothing:antialias
 [dir=rtl] .row-title,[dir=rtl] .row-sub,[dir=rtl] .pr-name,[dir=rtl] .pr-sub{text-align:right}
 [dir=ltr] .row-title,[dir=ltr] .row-sub,[dir=ltr] .pr-name,[dir=ltr] .pr-sub{text-align:left}
 .tl-main,.pr-main{min-width:0}
+
+.pf-miss[hidden]{display:none!important}
+.pf-row .row-title{overflow-wrap:anywhere}

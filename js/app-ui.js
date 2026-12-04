@@ -106,7 +106,7 @@ window.APP_ACTS={
 'log-session':a=>{const p=db.patients.find(x=>x.id===a.dataset.pid);if(p)openSessionForm(p)},
 'fav-open':()=>goPage('favorites'),
 'qa-session':()=>pickPatient(p=>openSessionForm(p)),
-'qa-recurring':()=>pickPatient(p=>editPatient(p.id)),
+'qa-recurring':()=>pickPatient(p=>openRecurring(p)),
 'qa-remind':tomorrowRemind,
 'qa-csv':exportCsv};
 

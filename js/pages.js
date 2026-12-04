@@ -42,9 +42,11 @@ setRow({icon:'building',title:t('set.clinicName'),ctl:`<div class="field"><label
 setRow({icon:'wallet',title:t('set.currency'),ctl:`<label class="sr-only" for="currencySelect">${t('set.currency')}</label><select id="currencySelect">${['€','\u062F.\u0623','\u0631.\u0633','\u062F.\u0625','$','£','\u0644.\u0633','\u062C.\u0645','₺'].map(c=>`<option ${s.currency===c?'selected':''}>${c}</option>`).join('')}</select>`}),
 setRow({icon:'clock',title:t('set.defaults'),ctl:`<div class="field"><label for="defaultFee">${t('set.defaultFee')}</label><input id="defaultFee" type="number" min="0" step="any" inputmode="decimal" value="${esc(s.defaultFee??'')}"></div><div class="field"><label for="defaultDuration">${t('set.defaultDuration')}</label><input id="defaultDuration" type="number" min="1" max="1440" step="1" inputmode="numeric" value="${esc(s.defaultDuration??'')}"></div>`})]);
 const data=setGroup('data',[
+...EXT_ROWS('data-before'),
 setRow({icon:'download',title:t('set.export'),state:s.lastBackupAt?fmtDate(s.lastBackupAt):t('set.noBackup'),tone:s.lastBackupAt?'green':'gold',ctl:btn(ico('download',14)+' '+t('set.export'),'export','small')+btn(ico('upload',14)+' '+t('set.import'),'import','secondary small')+'<input type="file" id="restoreInput" accept=".json,application/json" hidden>'}),
 setRow({icon:'guide',title:t('ht.set.help'),sub:t('ht.set.helpSub'),ctl:btn(ico('download',14)+' '+t('ht.set.howBackup'),'howto-backup','secondary small')+btn(ico('upload',14)+' '+t('ht.set.howRestore'),'howto-restore','secondary small')}),
 setRow({icon:'database',title:t('set.usage'),sid:'usageState',state:t('set.usageNa'),ctl:'<div class="usage-meter" id="usageMeter"><div class="progress" id="usageBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="'+esc(t('set.usage'))+'"><span style="width:0"></span></div><div class="usage-legend" id="usageLegend"></div></div>'+(!persisted&&navigator.storage&&navigator.storage.persist?btn(t('pwa.persistAsk'),'persist-ask','secondary small'):'')}),
+...EXT_ROWS('data-after'),
 setRow({icon:'trash',title:t('set.danger'),cls:'danger',ctl:btn(t('set.clear'),'clear-data','danger small')})]);
 const about=setGroup('about',[
 setRow({icon:'info',title:t('set.versionRow'),sid:'updState',state:esc(APP_VERSION),ctl:btn(t('upd.check'),'check-update','secondary small')}),

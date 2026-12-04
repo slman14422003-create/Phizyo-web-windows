@@ -41,7 +41,8 @@ nsis:
   shortcutName: My Phizyo
   runAfterFinish: true
   deleteAppDataOnUninstall: false   # patient data is kept when uninstalling
-  multiLanguageInstaller: true      # installer language follows the Windows language (Arabic included)
+  multiLanguageInstaller: false     # one fixed language, so no mixed/untranslated screens
+  language: "1025"                   # Arabic (ar-SA) - the whole setup wizard is in Arabic
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico
   installerHeaderIcon: build/icon.ico

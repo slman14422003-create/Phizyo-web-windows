@@ -9,6 +9,6 @@ const getJSON=p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})
   applyStatic();histInit();loadProtocols();render();
   if(!db.settings.onboarded)openOnboarding();
   if(recovered)toast(t('err.recovered'));
-  hideSplash();setupOnline();setupSW();midnightTick();
+  hideSplash();setupOnline();setupSW();midnightTick();try{startAutoBackup()}catch{}
   if(db.settings.onboarded){handleLaunchAction();whatsNewOnce()}
 })();
