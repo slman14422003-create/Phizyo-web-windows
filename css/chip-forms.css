@@ -1,0 +1,50 @@
+.cf-modal .modal-body{padding-top:0;scroll-behavior:smooth}
+.cf-modal .pg-head{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px}
+.cf-modal .pg-head .modal-title{text-align:center;font-weight:700}
+.cf-modal .pg-head .tb-btn{width:44px;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.cf-modal .pg-head .tb-btn svg{width:20px;height:20px}
+.cf-modal .pg-save{visibility:hidden;pointer-events:none;width:48px;padding:0;font-size:0}
+.is-page.cf-modal .modal-foot{display:flex;flex-direction:row-reverse;gap:12px;padding:12px var(--pad) calc(14px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.cf-modal .modal-foot .btn{flex:1;height:54px;border-radius:27px;font:700 16px var(--font-ui);box-shadow:none}
+.cf-modal .modal-foot .btn:not(.secondary){flex:1.6;background:var(--ink);color:var(--bg)}
+.cf-modal .modal-foot .btn.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.is-page.cf-modal .modal-body{padding-bottom:24px;max-width:680px}
+.cf-form{display:flex;flex-direction:column;gap:18px;padding-top:4px}
+.cf-prog{position:sticky;top:0;z-index:4;height:3px;margin:0 -2px;border-radius:3px;background:var(--line);overflow:hidden}
+.cf-prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .4s var(--ease,cubic-bezier(.2,.8,.2,1))}
+.cf-prog.done i{background:var(--green,var(--accent))}
+.cf-banner{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.cf-banner p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.cf-bi{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 34%,transparent)}
+.cf-draft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.cf-draft[hidden]{display:none}
+.cf-draft button{border:0;background:none;color:var(--accent);font:700 13px var(--font-ui);padding:6px 4px}
+.cf-sec{display:flex;flex-direction:column;gap:10px}
+.cf-sh{display:flex;align-items:center;gap:10px;margin:6px 2px 0;font:700 15px var(--font-ui);color:var(--muted)}
+.cf-si{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.cf-card{display:flex;flex-direction:column;gap:20px;padding:18px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.cf-f{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cf-f>label{font:600 14px var(--font-ui);color:var(--muted);margin:0;transition:color .2s}
+.cf-f:focus-within>label{color:var(--accent)}
+.cf-f input[type=text],.cf-f textarea{width:100%;min-height:54px;padding:0 18px;border:1.5px solid var(--line);border-radius:18px;background:var(--surface2,var(--bg));color:var(--ink);font:400 16px var(--font-ui);outline:0;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.cf-f textarea{padding:14px 18px;min-height:96px;line-height:1.7;resize:none;overflow:auto}
+.cf-f input::placeholder,.cf-f textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.cf-f input[type=text]:focus,.cf-f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.cf-f [aria-invalid=true]{border-color:var(--red)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)!important}
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cf-chip{position:relative;overflow:hidden;min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--line);background:var(--surface2,var(--bg));color:var(--ink);font:500 14px var(--font-ui);cursor:pointer;line-height:1.2;transition:background-color .2s,border-color .2s,color .2s,transform .16s,box-shadow .2s;touch-action:manipulation}
+.cf-chip:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.cf-chip:active{transform:scale(.94)}
+.cf-chip[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:var(--accent);color:var(--accent);font-weight:700;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 18%,transparent);animation:cf-pop .34s cubic-bezier(.3,1.6,.5,1)}
+.cf-chip:focus-visible,.cf-sb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cf-step{display:flex;align-items:center;gap:14px;min-height:56px}
+.cf-su{font:500 16px var(--font-ui);color:var(--muted);min-width:5.5em}
+.cf-sb{flex:none;position:relative;overflow:hidden;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface2,var(--bg));color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .16s,background-color .2s,border-color .2s,color .2s;touch-action:manipulation}
+.cf-sb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.cf-sb:hover{border-color:var(--accent);color:var(--accent)}
+.cf-sb:active{transform:scale(.88);background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+.cf-sv{min-width:2.4em;text-align:center;font:700 20px var(--font-ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.cf-sv.bump{animation:cf-bump .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cf-pop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes cf-bump{0%{transform:scale(.7);opacity:.4}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@media (max-width:420px){.cf-card{padding:14px;border-radius:22px}.cf-chip{padding:0 13px;font-size:13.5px}}
