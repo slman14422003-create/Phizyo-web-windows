@@ -1,0 +1,182 @@
+@layer pages{
+  body{background:transparent}
+  .fx-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:clip;contain:paint;clip-path:inset(0)}
+  .fx-aura i{position:absolute;width:62vmax;height:62vmax;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle at center,color-mix(in srgb,var(--accent) 20%,transparent),transparent 68%);opacity:.55}
+  .fx-aura i:nth-child(1){top:-26vmax;inset-inline-start:-20vmax}
+  .fx-aura i:nth-child(2){bottom:-30vmax;inset-inline-end:-24vmax;background:radial-gradient(circle at center,color-mix(in srgb,var(--hero-btn) 18%,transparent),transparent 68%)}
+  .fx-aura i:nth-child(3){top:38%;inset-inline-start:42%;width:40vmax;height:40vmax;opacity:.3}
+  [data-theme=light] .fx-aura i{opacity:.4}
+  .fx-on .topbar{background:transparent;transition:box-shadow var(--dur-slow) var(--ease-out),background-color var(--dur-slow),backdrop-filter var(--dur-slow)}
+  .fx-on .topbar.fx-stuck{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 var(--line),0 10px 28px -14px #00000066}
+  .fnav-bar.fx-ind{position:relative}
+  .fnav-bar.fx-ind::before{content:"";position:absolute;top:var(--fx-ny,0);left:0;width:var(--fx-nw,0);height:var(--fx-nh,0);border-radius:var(--r-md);background:color-mix(in srgb,var(--accent) 22%,var(--nav-bg));transform:translate3d(var(--fx-nx,0),0,0);pointer-events:none}
+  .fnav-bar.fx-ind .fnav-item.active{background:transparent}
+  .fx-on .fnav-bar.fx-ind-go::before{transition:transform 460ms var(--ease-spring),width 360ms var(--ease-out),height 360ms var(--ease-out)}
+  @keyframes fx-icon{
+    0%{transform:translateY(6px) scale(.7);opacity:.4}
+    55%{transform:translateY(-4px) scale(1.18);opacity:1}
+    100%{transform:none;opacity:1}
+  }
+  @keyframes fx-label{
+    from{opacity:0;transform:translateY(5px) scale(.92)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes fx-badge{
+    0%{transform:scale(0)}
+    60%{transform:scale(1.3)}
+    100%{transform:scale(1)}
+  }
+  @keyframes fx-badge-ring{
+    0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}
+    100%{box-shadow:0 0 0 9px transparent}
+  }
+  .fx-on .fnav-item.active .fnav-ico svg{animation:fx-icon 520ms var(--ease-spring) both}
+  .fx-on .fnav-item.active .fnav-lbl{animation:fx-label 360ms var(--ease-out) 80ms both}
+  .fx-on .fnav-badge{animation:fx-badge 480ms var(--ease-spring) both,fx-badge-ring 2.4s var(--ease-out) 600ms 2}
+  @keyframes fx-title{
+    from{opacity:0;transform:translate3d(calc(var(--ds,1)*14px),0,0)}
+    to{opacity:1;transform:none}
+  }
+  .fx-on .top-title.fx-swap{animation:fx-title 380ms var(--ease-out) both}
+  @keyframes fx-glow{
+    0%,100%{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 24%,transparent)}
+    50%{box-shadow:0 0 32px color-mix(in srgb,var(--accent) 46%,transparent)}
+  }
+  .fx-on .fab:not([aria-expanded=true]):not(:active){animation:mo-pop var(--dur-enter) var(--ease-spring) var(--dur-slow) both,fx-glow 3.6s ease-in-out 1.2s infinite}
+  .fx-on .fab[aria-expanded=true]{transition:transform 420ms var(--ease-spring),border-radius 320ms var(--ease-out)}
+  @keyframes fx-sheen{
+    from{transform:translate3d(calc(var(--ds,1)*-130%),0,0) skewX(-18deg)}
+    to{transform:translate3d(calc(var(--ds,1)*230%),0,0) skewX(-18deg)}
+  }
+  .fx-on .btn:not(.secondary):not(.danger):not(:disabled)::after,.fx-on .pg-save::after,.fx-on .hm-log::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:42%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:translate3d(calc(var(--ds,1)*-130%),0,0) skewX(-18deg);pointer-events:none;opacity:0}
+  .fx-on .hm-log,.fx-on .pg-save{position:relative;overflow:clip}
+  @media (hover:hover){
+    .fx-on .btn:not(.secondary):not(.danger):not(:disabled):hover::after,.fx-on .pg-save:hover::after,.fx-on .hm-log:hover::after{opacity:1;animation:fx-sheen 820ms var(--ease-out) both}
+    .fx-on .entity-card,.fx-on .pl-card,.fx-on .proto-card,.fx-on .stat,.fx-on .set-card,.fx-on .list-row{position:relative}
+    .fx-on .entity-card::after,.fx-on .pl-card::after,.fx-on .proto-card::after,.fx-on .stat::after,.fx-on .set-card::after,.fx-on .list-row::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--fx-mx,50%) var(--fx-my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);transition:opacity var(--dur-slow) var(--ease-out)}
+    .fx-on .entity-card:hover::after,.fx-on .pl-card:hover::after,.fx-on .proto-card:hover::after,.fx-on .stat:hover::after,.fx-on .set-card:hover::after,.fx-on .list-row:hover::after{opacity:1}
+  }
+  .fx-on .entity-card,.fx-on .pl-card,.fx-on .proto-card,.fx-on .list-row,.fx-on .set-row,.fx-on .sheet-item,.fx-on .ob-opt{transition:transform 360ms var(--ease-spring),box-shadow var(--dur-base) var(--ease-out),background-color var(--dur-base),border-color var(--dur-base),color var(--dur-base)}
+  .fx-on .entity-card:active,.fx-on .pl-card:active,.fx-on .proto-card:active,.fx-on .list-row:active{transform:scale(.975);transition-duration:90ms}
+  @keyframes fx-avatar{
+    0%{transform:scale(.4) rotate(-14deg);opacity:0}
+    65%{transform:scale(1.1) rotate(2deg);opacity:1}
+    100%{transform:none}
+  }
+  .fx-on .fx-fresh .person-avatar,.fx-on .fx-fresh .up-av{animation:fx-avatar 560ms var(--ease-spring) both;animation-delay:calc(var(--fx-i,0)*40ms + 80ms)}
+  @keyframes fx-grow{
+    from{transform:scaleX(0)}
+    to{transform:scaleX(1)}
+  }
+  .fx-on .fx-fresh .progress span,.fx-on .fx-fresh .usage-meter span{transform-origin:calc(50% - var(--ds,1)*50%) 50%;animation:fx-grow 900ms var(--ease-out) 120ms both}
+  @keyframes fx-tag{
+    from{opacity:0;transform:scale(.7)}
+    to{opacity:1;transform:none}
+  }
+  .fx-on .fx-fresh .tag,.fx-on .fx-fresh .st-badge,.fx-on .fx-fresh .set-state{animation:fx-tag 420ms var(--ease-spring) 200ms both}
+  @keyframes fx-row{
+    from{opacity:0;transform:translate3d(calc(var(--ds,1)*-16px),0,0)}
+    to{opacity:1;transform:none}
+  }
+  .fx-on .fx-fresh .tl-row,.fx-on .fx-fresh .up-row,.fx-on .fx-fresh .ap-row,.fx-on .fx-fresh .tr-row,.fx-on .fx-fresh .pr-row,.fx-on .fx-fresh .set-row,.fx-on .fx-fresh .kv{animation:fx-row 460ms var(--ease-out) both;animation-delay:calc(var(--fx-i,0)*45ms)}
+  .field{position:relative}
+  .fx-on .field input,.fx-on .field select,.fx-on .field textarea{transition:border-color var(--dur-base),box-shadow var(--dur-base) var(--ease-out),background-color var(--dur-base),transform var(--dur-base) var(--ease-out)}
+  .fx-on .field input:focus,.fx-on .field select:focus,.fx-on .field textarea:focus{box-shadow:var(--ring-accent);transform:translateY(-1px)}
+  .fx-on .modal:not(.is-page):not(.is-sheet){animation:mo-pop 420ms var(--ease-spring) both}
+  .fx-on .modal.is-sheet{animation:mo-sheet 460ms var(--ease-spring) both}
+  .fx-on .modal.is-page{animation:fx-page 420ms var(--ease-out) both}
+  @keyframes fx-page{
+    from{opacity:0;transform:translate3d(0,28px,0) scale(.985)}
+    to{opacity:1;transform:none}
+  }
+  .fx-on .modal-body>*{animation:mo-rise 520ms var(--ease-out) both;animation-delay:calc(var(--fx-i,0)*40ms + 90ms)}
+  .fx-on .acct-menu:popover-open{animation:fx-menu 340ms var(--ease-spring) both;transform-origin:calc(50% - var(--ds,1)*45%) 0}
+  @keyframes fx-menu{
+    from{opacity:0;transform:translate3d(0,-10px,0) scale(.92)}
+    to{opacity:1;transform:none}
+  }
+  .fx-on .acct-menu:popover-open>*{animation:mo-rise 420ms var(--ease-out) both;animation-delay:calc(var(--fx-i,0)*35ms + 60ms)}
+  .fx-on .acct-chev{transition:transform 320ms var(--ease-spring)}
+  .fx-on .acct-btn[aria-expanded=true] .acct-chev{transform:rotate(180deg)}
+  @keyframes fx-toast-in{
+    0%{opacity:0;transform:translate3d(0,40px,0) scale(.88)}
+    60%{opacity:1;transform:translate3d(0,-6px,0) scale(1.02)}
+    100%{transform:none}
+  }
+  .fx-on .toast{animation:fx-toast-in 520ms var(--ease-spring) both}
+  .fx-on .empty-art svg,.fx-on .empty-art-wrap svg{animation:mo-float 5s ease-in-out infinite}
+  @keyframes fx-halo{
+    from{transform:scale(.9);opacity:.6}
+    to{transform:scale(1.5);opacity:0}
+  }
+  .fx-on .ecg-halo{animation:fx-halo 2.6s var(--ease-out) infinite}
+  .fx-on .seg-ind,.fx-on .pg-seg,.fx-on .am-seg,.fx-on .seg-tabs{position:relative}
+  .fx-seg::before{content:"";position:absolute;pointer-events:none;z-index:0;transform:translate3d(var(--fx-sx,0),0,0);width:var(--fx-sw,0);height:var(--fx-sh,0);top:var(--fx-sy,0);left:0;opacity:0}
+  .fx-seg.fx-seg-on::before{opacity:1}
+  .pg-seg.fx-seg::before{background:var(--deep);border-radius:var(--r-xl)}
+  .am-seg.fx-seg::before{background:var(--deep);border-radius:var(--r-md)}
+  .seg-tabs.fx-seg::before{background:var(--accent);height:2px;border-radius:2px}
+  .seg-tabs.fx-seg::before{top:calc(var(--fx-sy,0) + var(--fx-sh,0) - 2px)}
+  .pg-seg.fx-seg-on button[aria-selected=true],.am-seg.fx-seg-on button[aria-pressed=true]{background:transparent}
+  .seg-tabs.fx-seg-on button[aria-selected=true]{border-bottom-color:transparent}
+  .fx-seg button{position:relative;z-index:1}
+  .fx-on .fx-seg-go::before{transition:transform 440ms var(--ease-spring),width 320ms var(--ease-out),height 320ms var(--ease-out)}
+  @keyframes fx-tab-pane{
+    from{opacity:0;transform:translate3d(calc(var(--ds,1)*18px),0,0)}
+    to{opacity:1;transform:none}
+  }
+    @keyframes fx-nav-in-fwd{
+    from{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)),0,0) scale(.97)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes fx-nav-out-fwd{
+    from{opacity:1;transform:none}
+    to{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)*-.5),0,0) scale(.97)}
+  }
+  @keyframes fx-nav-in-back{
+    from{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)*-1),0,0) scale(.97)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes fx-nav-out-back{
+    from{opacity:1;transform:none}
+    to{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)*.5),0,0) scale(.97)}
+  }
+  @keyframes fx-nav-in-fade{
+    from{opacity:0;transform:translate3d(0,14px,0) scale(.985)}
+    to{opacity:1;transform:none}
+  }
+  .fx-on::view-transition-group(root){animation-duration:420ms}
+  .fx-on[data-nav-dir=fwd]::view-transition-old(root){animation:fx-nav-out-fwd 360ms var(--ease-out) both}
+  .fx-on[data-nav-dir=fwd]::view-transition-new(root){animation:fx-nav-in-fwd 460ms var(--ease-out) both}
+  .fx-on[data-nav-dir=back]::view-transition-old(root){animation:fx-nav-out-back 360ms var(--ease-out) both}
+  .fx-on[data-nav-dir=back]::view-transition-new(root){animation:fx-nav-in-back 460ms var(--ease-out) both}
+  .fx-on[data-nav-dir=fade]::view-transition-new(root){animation:fx-nav-in-fade 420ms var(--ease-out) both}
+  .fx-on #app.page-enter[data-dir=fwd]{animation:fx-nav-in-fwd 460ms var(--ease-out) both}
+  .fx-on #app.page-enter[data-dir=back]{animation:fx-nav-in-back 460ms var(--ease-out) both}
+  .fx-on #app.page-enter[data-dir=fade]{animation:fx-nav-in-fade 420ms var(--ease-out) both}
+  @keyframes fx-splash-out{
+    to{opacity:0;transform:scale(1.06)}
+  }
+  .fx-on #splash.is-leaving{animation:fx-splash-out 520ms var(--ease-out) both}
+  .fx-on .ob-body{animation-duration:520ms}
+  @keyframes fx-press-ring{
+    from{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+    to{box-shadow:0 0 0 14px transparent}
+  }
+  .fx-on .swatch[aria-pressed=true],.fx-on .ob-opt[aria-checked=true]{animation:fx-press-ring 700ms var(--ease-out) both}
+  .fx-on .cal-cell{transition:background-color var(--dur-base),transform 300ms var(--ease-spring),box-shadow var(--dur-base)}
+  .fx-on .cal-cell:active{transform:scale(.9)}
+  .fx-on .wk-day{transition:transform 300ms var(--ease-spring),background-color var(--dur-base),color var(--dur-base)}
+  .fx-on .wk-day:active{transform:scale(.9)}
+  @keyframes fx-sel{
+    0%{transform:scale(.85)}
+    60%{transform:scale(1.08)}
+    100%{transform:scale(1)}
+  }
+  .fx-on .cal-cell.active,.fx-on .cal-cell[aria-selected=true],.fx-on .wk-day.active{animation:fx-sel 420ms var(--ease-spring)}
+  .fx-on .star{transition:transform 360ms var(--ease-spring)}
+  .fx-on .star:active{transform:scale(1.35) rotate(-12deg)}
+  .fx-on .fav-on{animation:fx-sel 480ms var(--ease-spring)}
+  .fx-on .skel,.fx-on .skel-line{animation:mo-fade 300ms var(--ease-out) both}
+  .fx-on .st-undoc{transition:transform var(--dur-base) var(--ease-out)}
+}

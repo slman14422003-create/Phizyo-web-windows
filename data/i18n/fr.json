@@ -120,5 +120,15 @@
  "stat.patients": "Patients au total",
  "stat.weekly": "Séances hebdomadaires",
  "stat.outstanding": "Paiements en attente",
- "err.runtime": "Un problème est survenu. Vos données sont en sécurité, réessayez."
+ "err.runtime": "Un problème est survenu. Vos données sont en sécurité, réessayez.",
+ "id.search": "Rechercher ou saisir un site web",
+ "id.copy": "Copier",
+ "id.readList": "Ajouter à la liste de lecture",
+ "id.bookmark": "Ajouter un signet",
+ "id.findPage": "Rechercher dans la page",
+ "id.print": "Imprimer",
+ "id.dlgNote": "Une icône sera ajoutée à votre écran d’accueil pour accéder rapidement à ce site.",
+ "id.pause": "Pause",
+ "id.play": "Lecture",
+ "id.label": "Démonstration animée de l’installation sur iPhone"
 }

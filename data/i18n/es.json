@@ -120,5 +120,15 @@
  "stat.patients": "Pacientes en total",
  "stat.weekly": "Sesiones semanales",
  "stat.outstanding": "Pagos pendientes",
- "err.runtime": "Algo salió mal. Tus datos están a salvo, inténtalo de nuevo."
+ "err.runtime": "Algo salió mal. Tus datos están a salvo, inténtalo de nuevo.",
+ "id.search": "Buscar o introducir sitio web",
+ "id.copy": "Copiar",
+ "id.readList": "Añadir a la lista de lectura",
+ "id.bookmark": "Añadir marcador",
+ "id.findPage": "Buscar en la página",
+ "id.print": "Imprimir",
+ "id.dlgNote": "Se añadirá un icono a tu pantalla de inicio para acceder rápidamente a este sitio.",
+ "id.pause": "Pausa",
+ "id.play": "Reproducir",
+ "id.label": "Demostración animada de la instalación en iPhone"
 }

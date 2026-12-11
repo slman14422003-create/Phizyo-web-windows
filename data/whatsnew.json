@@ -1,49 +1,33 @@
 {
- "version": "1",
+ "version": "2.0.0",
  "items": {
   "ar": [
-   "جديد: شرح مصوّر ومتحرك لتثبيت التطبيق على iPhone ولنسخ بيانات المرضى احتياطياً واستردادها، في الإعداد الأول وفي الإعدادات.",
-   "جديد: بحث بواجهة كاملة، حالات الجلسات، خط زمني لليوم، كشف التعارض، شرائح اقتراحات، تحديد متعدد، وصفحة المفضلة.",
-   "تحديثات تلقائية وآمنة: لا يُطبَّق التحديث أثناء تعديلك لأي بيانات.",
-   "تحميل أسرع: تُحمَّل لغة الواجهة المختارة فقط.",
-   "يعمل دون اتصال بالكامل بخط محلي دون طلبات خارجية.",
-   "زر الرجوع في أندرويد يغلق النوافذ المفتوحة أولاً ثم يعود للصفحة السابقة.",
-   "زر «تذكير المريض» يفتح واتساب برسالة جاهزة تراجعها وترسلها بنفسك.",
-   "اختصار Ctrl+K / ⌘K للوحة الأوامر على الحاسوب.",
-   "زر تثبيت التطبيق وشارة عدد جلسات اليوم على أيقونة التطبيق."
+   "تصميم جديد لسطح المكتب: شريط جانبي، لوحة رئيسية، بحث سريع Ctrl+K وإضافة سريعة Ctrl+N.",
+   "معالج إعداد جديد بنافذة مستقلة ولغات مكتملة الترجمة فقط، ويبدأ بلغة المثبّت أو لغة ويندوز.",
+   "نسخ احتياطي يومي تلقائي (بيانات + مستندات المرضى) مع التحقق من سلامة النسخة قبل الاسترجاع.",
+   "إغلاق آمن: يُحفظ كل تعديل معلّق قبل إغلاق النافذة، واسترجاع تلقائي عند أعطال النافذة.",
+   "قفل التطبيق، نسخ مشفّرة، تذكيرات الجلسات، الوضع الآمن ولقطات الاسترجاع."
   ],
   "en": [
-   "New: animated, illustrated guides for installing the app on iPhone and for backing up and restoring patient data, in first-run setup and in Settings.",
-   "New: full-screen search, session statuses, day timeline, conflict detection, suggestion chips, multi-select and a favorites page.",
-   "Safe automatic updates: nothing is applied while you are editing.",
-   "Faster loading: only your selected language is loaded.",
-   "Fully offline with local fonts and no external requests.",
-   "Android Back closes open dialogs first, then returns to the previous page.",
-   "“Remind patient” opens WhatsApp with a ready message you review and send yourself.",
-   "Ctrl+K / ⌘K command palette on desktop.",
-   "Install button and today’s sessions badge on the app icon."
+   "New desktop design: sidebar, home dashboard, Ctrl+K search and Ctrl+N quick add.",
+   "New setup wizard in its own window, offering only fully translated languages and starting in the installer or Windows language.",
+   "Automatic daily backup (data + patient documents) with an integrity check before any restore.",
+   "Safe close: every pending change is written before the window closes, with automatic recovery from window crashes.",
+   "App lock, encrypted backups, session reminders, safe mode and restore snapshots."
   ],
   "fa": [
-   "جدید: راهنمای تصویری و متحرک برای نصب برنامه روی iPhone و پشتیبان‌گیری و بازیابی داده‌های بیماران، در راه‌اندازی اولیه و در تنظیمات.",
-   "New: full-screen search, session statuses, day timeline, conflict detection, suggestion chips, multi-select and a favorites page.",
-   "به‌روزرسانی خودکار و ایمن: هنگام ویرایش داده‌ها هیچ تغییری اعمال نمی‌شود.",
-   "بارگذاری سریع‌تر: فقط زبان انتخاب‌شده بارگذاری می‌شود.",
-   "کاملاً آفلاین با فونت محلی و بدون درخواست خارجی.",
-   "دکمهٔ بازگشت اندروید ابتدا پنجره‌های باز را می‌بندد و سپس به صفحهٔ قبل می‌رود.",
-   "«یادآوری به بیمار» واتس‌اپ را با پیام آماده باز می‌کند تا خودتان بررسی و ارسال کنید.",
-   "میان‌بر Ctrl+K / ⌘K برای پالت فرمان در رایانه.",
-   "دکمهٔ نصب برنامه و نشان تعداد جلسات امروز روی آیکون."
+   "طراحی جدید دسکتاپ: نوار کناری، داشبورد اصلی، جستجوی سریع Ctrl+K و افزودن سریع Ctrl+N.",
+   "وی‌زارد راه‌اندازی جدید در پنجرهٔ جدا، فقط با زبان‌های کاملاً ترجمه‌شده و شروع با زبان نصب‌کننده یا ویندوز.",
+   "پشتیبان‌گیری خودکار روزانه (داده‌ها + مدارک بیماران) با بررسی سلامت پیش از بازیابی.",
+   "بستن ایمن: هر تغییر در انتظار پیش از بسته شدن پنجره ذخیره می‌شود و پس از خرابی پنجره بازیابی خودکار انجام می‌شود.",
+   "قفل برنامه، پشتیبان رمزگذاری‌شده، یادآورهای جلسه، حالت ایمن و نسخه‌های بازیابی."
   ],
   "tr": [
-   "Yeni: uygulamayı iPhone'a yükleme ile hasta verilerini yedekleme ve geri yükleme için animasyonlu resimli rehberler; ilk kurulumda ve Ayarlar'da.",
-   "New: full-screen search, session statuses, day timeline, conflict detection, suggestion chips, multi-select and a favorites page.",
-   "Güvenli otomatik güncellemeler: düzenleme yaparken hiçbir şey uygulanmaz.",
-   "Daha hızlı yükleme: yalnızca seçili dil yüklenir.",
-   "Yerel yazı tipiyle ve harici istek olmadan tamamen çevrimdışı çalışır.",
-   "Android Geri tuşu önce açık pencereleri kapatır, sonra önceki sayfaya döner.",
-   "“Hastayı hatırlat” WhatsApp’ı hazır mesajla açar; kontrol edip siz gönderirsiniz.",
-   "Masaüstünde Ctrl+K / ⌘K komut paleti.",
-   "Uygulamayı yükleme düğmesi ve simgede bugünkü seans rozeti."
+   "Yeni masaüstü tasarımı: kenar çubuğu, ana pano, Ctrl+K arama ve Ctrl+N hızlı ekleme.",
+   "Kendi penceresinde yeni kurulum sihirbazı; yalnızca tam çevrilmiş diller sunulur ve kurulum veya Windows diliyle başlar.",
+   "Otomatik günlük yedek (veriler + hasta belgeleri) ve geri yüklemeden önce bütünlük denetimi.",
+   "Güvenli kapanış: bekleyen her değişiklik pencere kapanmadan önce yazılır; pencere çökmelerinde otomatik kurtarma.",
+   "Uygulama kilidi, şifreli yedekler, seans hatırlatıcıları, güvenli mod ve geri yükleme anlık görüntüleri."
   ]
  }
 }

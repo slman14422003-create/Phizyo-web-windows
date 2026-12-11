@@ -1,7 +1,7 @@
 appId: com.phizyo.desktop
 productName: My Phizyo
 copyright: Copyright © 2026 Slman
-artifactName: "MyPhizyo-Setup-${version}.${ext}"
+artifactName: "MyPhizyo-Setup-${version}-${arch}.${ext}"
 
 # Electron 22 = Chromium 108 = the last version that runs on Windows 7 / 8 / 8.1
 # (and it also runs on Windows 10 / 11, 32-bit and 64-bit).
@@ -31,22 +31,28 @@ win:
         - ia32
 
 nsis:
-  # classic setup wizard (Next > Next > Install > Finish)
+  # classic setup wizard: Language -> Welcome -> Install for (me / all users) -> Folder -> Install -> Finish
   oneClick: false
-  perMachine: false              # the wizard lets the user choose: only me / all users
+  perMachine: false
   allowElevation: true
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: always
   createStartMenuShortcut: true
   shortcutName: My Phizyo
   runAfterFinish: true
-  deleteAppDataOnUninstall: false   # patient data is kept when uninstalling
-  multiLanguageInstaller: false     # one fixed language, so no mixed/untranslated screens
-  language: "1025"                   # Arabic (ar-SA) - the whole setup wizard is in Arabic
+  deleteAppDataOnUninstall: false      # patient data is always kept when uninstalling
+  # Multi-language wizard: it opens in the Windows language (Arabic / Persian / Turkish / French / Spanish / English ...)
+  # and shows a language list first, so a user on an English Windows can still choose Arabic.
+  # (The earlier single-language setup forced one LCID and could show mixed/English screens.)
+  multiLanguageInstaller: true
+  displayLanguageSelector: true
+  include: build/installer.nsh         # writes the chosen language for the app's first-run setup
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico
   installerHeaderIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  installerHeader: build/installerHeader.bmp
+  uninstallerSidebar: build/uninstallerSidebar.bmp
   uninstallDisplayName: My Phizyo
 
-# منع النشر التلقائي (الإصدار يُنشر عبر خطوة action-gh-release في GitHub Actions)
 publish: null

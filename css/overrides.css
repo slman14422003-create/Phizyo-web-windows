@@ -1,0 +1,38 @@
+@layer overrides{
+  :is(.btn,.btn.small,.tab,.seg button,.pg-seg button,.am-seg button,.icon-btn,.tb-btn,.cal-prev,.cal-next,.sel-toggle,.pr-act,.link-btn,.hm-link,.qa-item,.ht-tab,.sg-chip,.tl-more,.skip-link,.set-row :is(input,select),.sortbox select){min-block-size:var(--tap)}
+  :is(.icon-btn,.tb-btn,.cal-prev,.cal-next,.sel-toggle,.pr-act,.tl-more){min-inline-size:var(--tap)}
+  :is(.link-btn,.hm-link){display:inline-flex;align-items:center;justify-content:center;padding-inline:var(--sp-2)}
+  :is(.searchbar,.gd-search,.srch-field):focus-within{outline:3px solid var(--focus);outline-offset:2px}
+  .seg button{padding-inline:var(--sp-3h)}
+  .skip-link{display:inline-flex;align-items:center}
+  .field [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 3px #bc4c3420}
+  .modal.is-page .field [aria-invalid=true]{border-color:var(--red);box-shadow:var(--ring-danger)}
+  .cf-f [aria-invalid=true]{border-color:var(--red);box-shadow:var(--ring-danger)}
+  .tabs:not(.ftabs) .tab{border:1px solid var(--line);box-shadow:none}
+  .tabs:not(.ftabs) .tab.active{border-color:transparent}
+  .tab:after,.tab:before{display:none}
+  .day-pick{margin:0}
+  .two-col>.panel{margin-top:0}
+  html:lang(ar) *,html:lang(fa) *{letter-spacing:0;text-transform:none}
+  .page-enter>*{animation:none}
+  html.look-anim *,html.look-anim *:before,html.look-anim *:after{transition:background-color var(--dur-slow) ease,color var(--dur-slow) ease,border-color var(--dur-slow) ease,fill var(--dur-slow) ease,stroke var(--dur-slow) ease}
+  html[data-motion=reduce] :is(*,*::before,*::after){animation:none;transition:none;scroll-behavior:auto}
+  @media(prefers-reduced-motion:reduce){
+    html:not([data-motion=full]) :is(*,*::before,*::after){animation:none;transition:none;scroll-behavior:auto}
+  }
+  html.is-paused :is(*,*::before,*::after){animation-play-state:paused}
+  @media print{
+    body.pr-open,body.pr-open html{background:#fff}
+    body.pr-open .shell,body.pr-open #modalRoot,body.pr-open .toast,body.pr-open .update-bar{display:none}
+    body.pr-open .pr-bar{display:none}
+  }
+}
+
+@layer overrides{
+  html,body{touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html{-webkit-touch-callout:none}
+  input,select,textarea{touch-action:manipulation}
+}
+
+#updState{max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5;text-align:start}
+.set-main:has(#updState){flex-wrap:wrap}

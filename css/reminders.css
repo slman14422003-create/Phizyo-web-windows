@@ -1,0 +1,9 @@
+@layer pages{
+  .rm-chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+  .rm-chip{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-pill);border:1.5px solid var(--line);background:var(--surface2,var(--bg));color:var(--ink);font-size:var(--fs-md);font-weight:600;transition:background-color var(--dur-base),color var(--dur-base),border-color var(--dur-base),transform var(--dur-base) var(--ease-spring)}
+  .rm-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .rm-chip:active{transform:scale(.94)}
+  .set-ctl .rm-time{margin-top:var(--sp-2);max-width:180px}
+  .set-ctl .rm-time input{min-height:var(--tap);text-align:center}
+  .set-ctl .btn[data-rm]{min-height:var(--tap)}
+}
