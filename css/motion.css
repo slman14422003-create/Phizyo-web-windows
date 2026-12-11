@@ -1,0 +1,125 @@
+@layer pages{
+  @keyframes mo-rise{
+    from{opacity:0;transform:translate3d(0,18px,0) scale(.98)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes mo-fade{
+    from{opacity:0}
+    to{opacity:1}
+  }
+  @keyframes mo-pop{
+    from{opacity:0;transform:scale(.82)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes mo-sheet{
+    from{opacity:0;transform:translate3d(0,40px,0)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes mo-shimmer{
+    from{transform:translateX(calc(var(--ds,1)*-100%))}
+    to{transform:translateX(calc(var(--ds,1)*100%))}
+  }
+  @keyframes mo-float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+  @keyframes mo-pulse{
+    from{transform:scale(1);opacity:.45}
+    to{transform:scale(1.7);opacity:0}
+  }
+  @keyframes mo-ripple{
+    from{transform:scale(0);opacity:.35}
+    to{transform:scale(1);opacity:0}
+  }
+  @keyframes mo-toast{
+    from{opacity:0;transform:translate3d(0,24px,0) scale(.96)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes mo-tab{
+    from{transform:scale(.92);opacity:.6}
+    to{transform:none;opacity:1}
+  }
+  @keyframes mo-spin-in{
+    from{transform:rotate(-90deg) scale(.4);opacity:0}
+    to{transform:none;opacity:1}
+  }
+  .mo-hold{opacity:0}
+  .mo-rise{opacity:0;animation:mo-rise var(--dur-enter) var(--ease-out) both;animation-delay:calc(var(--mo-i,0)*55ms)}
+  .mo-rise.mo-seen{opacity:1}
+  .cf-sec{opacity:0;animation:mo-rise var(--dur-enter) var(--ease-out) both;animation-delay:calc(var(--i,0)*80ms + 120ms)}
+  .cf-banner{animation:mo-pop var(--dur-enter) var(--ease-spring) both}
+  .cf-enter .cf-chip{animation:mo-pop var(--dur-slow) var(--ease-spring) both;animation-delay:calc(var(--ci,0)*22ms + 200ms)}
+  .cf-chip[aria-pressed=true]{animation:cf-pop var(--dur-slow) var(--ease-spring)}
+  .is-page-bd[open]::backdrop,.modal-backdrop[open]::backdrop{animation:mo-fade var(--dur-base) var(--ease-out) both}
+  .modal.is-sheet{animation:mo-sheet var(--dur-slow) var(--ease-out) both}
+  .modal:not(.is-page):not(.is-sheet){animation:mo-pop var(--dur-slow) var(--ease-out) both}
+  .toast{animation:mo-toast var(--dur-slow) var(--ease-spring) both}
+  .fab{animation:mo-pop var(--dur-enter) var(--ease-spring) var(--dur-slow) both;transition:transform var(--dur-base) var(--ease-spring),box-shadow var(--dur-base)}
+  .fab:active{transform:scale(.9) rotate(90deg)}
+  .fab:not(:active):hover{transform:scale(1.06) rotate(90deg)}
+  .fnav-item{transition:background-color var(--dur-base),color var(--dur-base),transform var(--dur-base) var(--ease-spring)}
+  .fnav-item:active{transform:scale(.88)}
+  .tab{transition:background-color var(--dur-base),color var(--dur-base),border-color var(--dur-base),transform var(--dur-base) var(--ease-spring)}
+  .tab:active{transform:scale(.94)}
+  .tab.active{animation:mo-tab var(--dur-slow) var(--ease-spring)}
+  .ftab-pane:not([hidden]){animation:mo-fade var(--dur-slow) var(--ease-out) both}
+  .btn,.pg-save,.icon-btn,.tb-btn,.link-btn{transition:transform var(--dur-base) var(--ease-spring),filter var(--dur-base),background-color var(--dur-base),box-shadow var(--dur-base),border-color var(--dur-base)}
+  .btn:active,.pg-save:active,.icon-btn:active,.tb-btn:active{transform:scale(.94)}
+  .btn,.pg-save,.cf-chip,.cf-sb,.tab,.sheet-item,.chip{position:relative;overflow:hidden}
+  .mo-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;transform:scale(0);opacity:.3;animation:mo-ripple var(--dur-enter) var(--ease-out) forwards}
+  .empty-icon{animation:mo-float 4.5s var(--ease-out) infinite}
+  .empty{animation:mo-pop var(--dur-enter) var(--ease-out) both}
+  .skel,.skel-line,.skel-pill,.skel-av{position:relative;overflow:hidden;background-image:none}
+  .skel::after,.skel-line::after,.skel-pill::after,.skel-av::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ink) 10%,transparent) 50%,transparent 70%);animation:mo-shimmer 1.4s linear infinite}
+  .stat-value{animation:mo-pop var(--dur-enter) var(--ease-spring) both}
+  .set-row,.list-row,.sheet-item{transition:background-color var(--dur-base),transform var(--dur-base) var(--ease-out)}
+  .chip:active,.sheet-item:active{transform:scale(.96)}
+  @media (hover:hover){
+    .entity-card,.pl-card,.proto-card,.stat{transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base),border-color var(--dur-base)}
+    .entity-card:hover,.pl-card:hover,.proto-card:hover,.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+    .list-row:hover{transform:translateX(calc(var(--ds,1)*-3px))}
+    .fab:hover{animation:none;box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 40%,transparent)}
+  }
+  .entity-card:active,.pl-card:active,.list-row:active{transform:scale(.985)}
+  .fab.mo-attn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--accent);pointer-events:none;animation:mo-pulse 1.6s var(--ease-out) 3 both}
+  html[data-motion=reduce] .mo-rise,html[data-motion=reduce] .cf-sec,html[data-motion=reduce] .mo-hold{opacity:1}
+  @media (prefers-reduced-motion:reduce){
+    html:not([data-motion=full]) .mo-rise,html:not([data-motion=full]) .cf-sec,html:not([data-motion=full]) .mo-hold{opacity:1}
+  }
+  @keyframes mo-shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-10px)}
+    40%{transform:translateX(9px)}
+    60%{transform:translateX(-6px)}
+    80%{transform:translateX(4px)}
+  }
+  @keyframes mo-draw{
+    from{stroke-dashoffset:1}
+    to{stroke-dashoffset:0}
+  }
+  @keyframes mo-check{
+    0%{opacity:0;transform:scale(.4) rotate(-20deg)}
+    60%{opacity:1;transform:scale(1.2) rotate(0)}
+    100%{opacity:1;transform:none}
+  }
+  .lock-card.is-shake{animation:mo-shake var(--dur-slow) var(--ease-out)}
+  .lock-screen.is-leaving{animation:mo-fade-out var(--dur-base) var(--ease-out) both}
+  @keyframes mo-fade-out{
+    from{opacity:1}
+    to{opacity:0}
+  }
+  .toast.is-check .toast-ico{animation:mo-check var(--dur-enter) var(--ease-spring) both}
+  .pc-line-b,.pc-line-a{stroke-dasharray:1;stroke-dashoffset:0;animation:mo-draw var(--dur-draw) var(--ease-out) both}
+  .prog-ring-wrap{display:flex;align-items:center;gap:var(--sp-4)}
+  .prog-ring{width:72px;height:72px;flex:none;transform:rotate(-90deg)}
+  .prog-ring circle{fill:none;stroke-width:4.5}
+  .prog-ring-bg{stroke:var(--surface2)}
+  .prog-ring-fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--pct,0));animation:mo-ring var(--dur-draw) var(--ease-out) both}
+  @keyframes mo-ring{
+    from{stroke-dashoffset:100}
+  }
+  .prog-ring-t{display:grid;gap:var(--sp-0)}
+  .prog-ring-t strong{font-size:var(--fs-3xl)}
+  .prog-ring-t span{color:var(--muted);font-size:var(--fs-md)}
+  .mo-anim{will-change:transform,opacity}
+}

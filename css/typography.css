@@ -1,0 +1,9 @@
+@layer pages{
+  body{font-feature-settings:"kern","liga","calt";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  .ap-nav [data-cal] svg,.ap-nav [data-cal] .i-arrow{transform:none}
+  [dir=ltr] .ap-nav [data-cal=prev] svg,[dir=rtl] .ap-nav [data-cal=next] svg{transform:scaleX(-1)}
+  .row-title,.row-sub,.pr-name,.pr-sub{unicode-bidi:plaintext;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  [dir=rtl] :is(.row-title,.row-sub,.pr-name,.pr-sub){text-align:right}
+  [dir=ltr] :is(.row-title,.row-sub,.pr-name,.pr-sub){text-align:left}
+  .tl-main,.pr-main{min-width:0}
+}

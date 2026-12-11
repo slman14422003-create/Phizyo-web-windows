@@ -1,0 +1,5 @@
+@layer components.features{
+  .offline-bar{position:sticky;top:0;z-index:var(--z-banner);padding:.3rem var(--sp-3);text-align:center;font-size:.8rem;font-weight:600;background:var(--gold-soft);color:var(--gold);border-bottom:1px solid var(--line)}
+  .offline-bar[hidden]{display:none}
+  .new-list{margin:0;padding-inline-start:1.2rem;display:grid;gap:var(--sp-2);line-height:1.6}
+}

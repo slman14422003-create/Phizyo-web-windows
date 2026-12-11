@@ -1,0 +1,33 @@
+{
+  "name": "myphizyo-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node scripts/dev.mjs dist-desktop",
+    "start": "npm run build && electron .",
+    "test": "node scripts/check.mjs && node scripts/contrast.mjs && node --test scripts/unit.mjs scripts/store.unit.mjs scripts/reminders.unit.mjs scripts/desktop.unit.mjs scripts/main.unit.mjs",
+    "test:browser": "python3 scripts/desktop_smoke.py",
+    "icons": "node scripts/icons.mjs",
+    "installer-art": "python3 scripts/installer-art.py",
+    "dist:win": "npm run build && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3",
+    "esbuild": "^0.25.12"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "productName": "My Phizyo",
+  "description": "My Phizyo — clinical workspace for physiotherapists (Windows desktop app)",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "Slman"
+  }
+}

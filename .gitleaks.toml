@@ -1,0 +1,9 @@
+title = "phizyo gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "storage key names and build output are not secrets"
+paths = ['''^dist/''']
+regexes = ['''KEY\s*=\s*['"]myphizyo\.web\.v2['"]''']

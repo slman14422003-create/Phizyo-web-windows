@@ -1,0 +1,135 @@
+@layer pages{
+  /* ===== Dialogs and sheets: one look for every non-page modal =====
+     Page-style forms (.is-page) keep their own rules in app.css.
+     This file owns: confirm dialogs (.is-confirm), bottom sheets (.is-sheet)
+     and plain info modals. It loads after motion.css so it wins on animation. */
+
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd){
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:var(--r-xl);
+    box-shadow:var(--shadow-3);
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-head{
+    gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);
+    background:var(--surface);border-bottom:1px solid var(--line);
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-title{
+    min-width:0;overflow-wrap:anywhere;
+    font:700 var(--fs-2xl)/1.35 var(--font-ui);color:var(--ink);
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-head .icon-btn{
+    flex:none;width:var(--tap);height:var(--tap);
+    border-radius:var(--r-md);background:var(--surface2);color:var(--ink);
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-body{
+    padding:var(--sp-4) var(--sp-5);font-size:var(--fs-lg);line-height:1.7;
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-foot{
+    gap:var(--sp-2h);padding:var(--sp-3h) var(--sp-5) var(--sp-4);
+    background:var(--surface);border-top:1px solid var(--line);
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-foot .btn{
+    flex:1 1 0;min-height:52px;justify-content:center;
+    border-radius:var(--r-xl);font:700 var(--fs-lg) var(--font-ui);box-shadow:none;
+  }
+  dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-foot .btn.secondary{
+    background:var(--surface2);color:var(--ink);border:1px solid var(--line);
+  }
+
+  /* Drag handle: centred in both directions (the old rule used
+     inset-inline-start + translateX(-50%), which sits off-centre in RTL). */
+  .sheet-grab{
+    inset-inline:0;margin-inline:auto;transform:none;
+    width:40px;height:4px;border-radius:var(--r-pill);
+    background:color-mix(in srgb,var(--muted) 45%,transparent);
+  }
+
+  /* Destructive button: readable text on the red fill in both themes. */
+  .btn.danger-solid{background:var(--red);color:var(--on-red);border-color:transparent;box-shadow:none}
+
+  /* ----- Confirm dialog ----- */
+  dialog.modal-backdrop .modal.is-confirm{
+    width:min(420px,100%);overflow:hidden;
+    animation:dlg-pop var(--dur-slow) var(--ease-out) both;transition:none;
+  }
+  dialog.modal-backdrop .modal.is-confirm .modal-head{
+    position:relative;flex-direction:column;justify-content:center;align-items:center;
+    gap:var(--sp-3);padding:var(--sp-7) var(--sp-5) var(--sp-1);
+    border:0;background:transparent;text-align:center;
+  }
+  .dlg-ico{
+    display:grid;place-items:center;width:60px;height:60px;border-radius:var(--r-round);
+    background:var(--accent-soft);color:var(--accent-dark);
+  }
+  .dlg-ico svg{width:26px;height:26px}
+  .is-danger .dlg-ico{background:var(--red-soft);color:var(--red)}
+  dialog.modal-backdrop .modal.is-confirm .modal-title{text-align:center;font-size:var(--fs-2xl)}
+  dialog.modal-backdrop .modal.is-confirm .modal-body{
+    padding:var(--sp-1) var(--sp-6) var(--sp-4);text-align:center;
+  }
+  .modal.is-confirm .confirm-msg{
+    margin:0;font-size:var(--fs-lg);line-height:1.8;color:var(--muted);
+    white-space:pre-line;text-wrap:balance;
+  }
+  dialog.modal-backdrop .modal.is-confirm .modal-foot{
+    position:static;flex-direction:column;flex-wrap:nowrap;
+    padding:var(--sp-2) var(--sp-5) var(--sp-5);border:0;background:transparent;
+  }
+  dialog.modal-backdrop .modal.is-confirm .modal-foot .btn{flex:none;width:100%;min-height:54px}
+
+  @media(max-width:720px){
+    dialog.modal-backdrop .modal:not(.is-page):not(.cmd){
+      border-radius:var(--r-xl) var(--r-xl) 0 0;border-bottom:0;
+      padding-bottom:env(safe-area-inset-bottom,0px);
+    }
+    dialog.modal-backdrop .modal:not(.is-page):not(.cmd) .modal-head{padding-top:var(--sp-6)}
+    dialog.modal-backdrop .modal.is-confirm{width:100%;animation-name:dlg-sheet}
+    dialog.modal-backdrop .modal.is-confirm .modal-head{padding-top:var(--sp-7)}
+    .sheet-grab{top:var(--sp-2)}
+  }
+  @media(min-width:721px){
+    dialog.modal-backdrop.is-confirm-bd[open]{place-items:center}
+    .sheet-grab{display:none}
+    dialog.modal-backdrop .modal.is-confirm .modal-foot{flex-direction:row}
+    dialog.modal-backdrop .modal.is-confirm .modal-foot .btn{flex:1 1 0;width:auto}
+  }
+
+  /* ----- Content that lives inside sheets ----- */
+  .new-list li::marker{color:var(--accent)}
+  .modal.is-sheet .modal-body .hint{color:var(--muted);font-size:var(--fs-md)}
+
+  /* ----- Update bar uses the same button shape ----- */
+  .upd-act .btn{border-radius:var(--r-xl)}
+
+  @keyframes dlg-pop{
+    from{opacity:0;transform:translate3d(0,10px,0) scale(.96)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes dlg-sheet{
+    from{opacity:0;transform:translate3d(0,48px,0)}
+    to{opacity:1;transform:none}
+  }
+
+  /* ----- Filter dropdown (patients list) ----- */
+  .filter-menu{
+    position:fixed;inset:auto;margin:0;padding:var(--sp-4);
+    max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain;
+    border:1px solid var(--line);border-radius:var(--r-lg);
+    background:var(--surface);color:var(--ink);box-shadow:var(--shadow-3);
+    z-index:var(--z-search);
+  }
+  .filter-menu:not(:popover-open){display:none}
+  html.no-popover .filter-menu:not(.popover-open){display:none}
+  html.no-popover .filter-menu.popover-open{display:block}
+  .filter-menu:popover-open{animation:dlg-drop var(--dur-base) var(--ease-out) both;transform-origin:var(--fm-origin,top)}
+  html.no-popover .filter-menu.popover-open{animation:dlg-drop var(--dur-base) var(--ease-out) both;transform-origin:var(--fm-origin,top)}
+  .filter-menu .sheet-filters{display:grid;gap:var(--sp-3h);padding:0}
+  .filter-menu .field{display:grid;gap:var(--sp-1h);margin:0}
+  .filter-menu .field label{font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
+  .filter-menu .field select{min-height:var(--tap);font-size:var(--fs-md);border-radius:var(--r-md)}
+  .filter-menu .btn.ghost{min-height:var(--tap);border-radius:var(--r-xl);color:var(--ink);border:1px solid var(--line);background:var(--surface2)}
+  @keyframes dlg-drop{
+    from{opacity:0;transform:translate3d(0,-6px,0) scale(.97)}
+    to{opacity:1;transform:none}
+  }
+}

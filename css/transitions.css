@@ -1,0 +1,55 @@
+@layer pages{
+  .main{overflow-x:clip}
+  .topbar{view-transition-name:vt-topbar}
+  .fnav{view-transition-name:vt-fnav}
+  .fab{view-transition-name:vt-fab}
+  ::view-transition-group(vt-topbar),::view-transition-group(vt-fnav),::view-transition-group(vt-fab){animation-duration:var(--dur-base);animation-timing-function:ease-out}
+  ::view-transition-group(root){animation-duration:var(--dur-slow)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-out);animation-fill-mode:both;mix-blend-mode:normal}
+  html[data-nav-dir=fwd]::view-transition-old(root){animation-name:nav-out-fwd}
+  html[data-nav-dir=fwd]::view-transition-new(root){animation-name:nav-in-fwd}
+  html[data-nav-dir=back]::view-transition-old(root){animation-name:nav-out-back}
+  html[data-nav-dir=back]::view-transition-new(root){animation-name:nav-in-back}
+  html[data-nav-dir=fade]::view-transition-old(root){animation-name:nav-fade-out}
+  html[data-nav-dir=fade]::view-transition-new(root){animation-name:nav-fade-in}
+  @keyframes nav-in-fwd{
+    from{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)),0,0)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes nav-out-fwd{
+    from{opacity:1;transform:none}
+    to{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)*-.45),0,0)}
+  }
+  @keyframes nav-in-back{
+    from{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)*-1),0,0)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes nav-out-back{
+    from{opacity:1;transform:none}
+    to{opacity:0;transform:translate3d(calc(var(--ds)*var(--nav-shift)*.45),0,0)}
+  }
+  @keyframes nav-fade-in{
+    from{opacity:0}
+    to{opacity:1}
+  }
+  @keyframes nav-fade-out{
+    from{opacity:1}
+    to{opacity:0}
+  }
+  #app.page-enter{will-change:transform,opacity}
+  #app.page-enter[data-dir=fwd]{animation:nav-in-fwd var(--dur-slow) var(--ease-out) both}
+  #app.page-enter[data-dir=back]{animation:nav-in-back var(--dur-slow) var(--ease-out) both}
+  #app.page-enter[data-dir=fade]{animation:nav-fade-in var(--dur-base) var(--ease-out) both}
+  html[data-motion=reduce] #app.page-enter,html[data-motion=reduce] #app.page-enter[data-dir]{animation:nav-fade-in var(--dur-fast) linear both}
+  html[data-motion=reduce]::view-transition-group(*),html[data-motion=reduce]::view-transition-old(*),html[data-motion=reduce]::view-transition-new(*){animation-duration:.01ms}
+  @media (prefers-reduced-motion:reduce){
+    html:not([data-motion=full]) #app.page-enter,html:not([data-motion=full]) #app.page-enter[data-dir]{animation:nav-fade-in var(--dur-fast) linear both}
+    html:not([data-motion=full])::view-transition-group(*),html:not([data-motion=full])::view-transition-old(*),html:not([data-motion=full])::view-transition-new(*){animation-duration:.01ms}
+  }
+  .tb-btn,.back-btn,.acct-btn{min-width:44px;min-height:44px}
+  .tabs:not(.ftabs){scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tabs:not(.ftabs) .tab{scroll-snap-align:center}
+  html{-webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+  button,[role=button],.tab,.fnav-item{touch-action:manipulation}
+  .modal,.acct-menu,.sheet{overscroll-behavior:contain}
+}
