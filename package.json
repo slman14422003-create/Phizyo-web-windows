@@ -14,9 +14,9 @@
     "dist:win": "npm run build && electron-builder --win --publish never"
   },
   "devDependencies": {
-    "electron": "22.3.27",
-    "electron-builder": "24.13.3",
-    "esbuild": "^0.25.12"
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.2"
   },
   "engines": {
     "node": ">=20"
