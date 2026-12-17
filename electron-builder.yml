@@ -44,7 +44,6 @@ nsis:
   # Multi-language wizard: it opens in the Windows language (Arabic / Persian / Turkish / French / Spanish / English ...)
   # and shows a language list first, so a user on an English Windows can still choose Arabic.
   # (The earlier single-language setup forced one LCID and could show mixed/English screens.)
-  buildUniversalInstaller: true
   multiLanguageInstaller: true
   displayLanguageSelector: false
   include: build/installer.nsh         # writes the chosen language for the app's first-run setup
