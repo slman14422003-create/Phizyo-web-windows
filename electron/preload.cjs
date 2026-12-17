@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('phizyoDesktop', {
   version: boot.version || '', hintLang: boot.hintLang || '', uiLang: boot.uiLang || '', locale: boot.locale || '',
   electron: boot.electron || '', chrome: boot.chrome || '', dataDir: boot.dataDir || '', packaged: !!boot.packaged,
   openFile: inv('file:open'),
+  toggleFullscreen: () => ipcRenderer.send('app:fullscreen'),
   setLang: l => ipcRenderer.send('app:setLang', String(l || '')),
   setBg: c => ipcRenderer.send('app:setBg', String(c || '')),
   ready: () => ipcRenderer.send('app:ready'),

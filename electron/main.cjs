@@ -185,10 +185,10 @@ function createWindow() {
     if (Number.isFinite(state.x) && Number.isFinite(state.y) && onScreen({ x: state.x, y: state.y, width: opts.width, height: opts.height })) { opts.x = state.x; opts.y = state.y; }
   }
   win = new BrowserWindow(opts);
-  if (state.maximized) win.maximize();
+  win.on('leave-full-screen', () => win.maximize());
 
   let shown = false;
-  const reveal = () => { if (!shown && win && !win.isDestroyed()) { shown = true; win.show(); } };
+  const reveal = () => { if (!shown && win && !win.isDestroyed()) { shown = true; win.show(); win.setFullScreen?.(true); } };
   win.once('ready-to-show', reveal);
   setTimeout(reveal, 6000);                                // never stay invisible, whatever happens
   win.on('resize', saveBounds); win.on('move', saveBounds);
@@ -250,6 +250,7 @@ function registerIpc() {
     writeState({ bg: c });
     if (win && !win.isDestroyed()) win.setBackgroundColor(c);
   });
+  ipcMain.on('app:fullscreen', () => { if (win && !win.isDestroyed()) win.setFullScreen(!win.isFullScreen()); });
   ipcMain.handle('app:openLogs', async () => { const d = log.dir(); return d ? !(await shell.openPath(d)) : false; });
   backup.register({ app, ipcMain, dialog, shell, getWin: () => win, log, L });
 }

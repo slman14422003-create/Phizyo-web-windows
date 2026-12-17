@@ -4,7 +4,7 @@
   .set-simple .set-title{font-size:var(--fs-base)}
   .set-simple .set-state{max-width:55%}
   html.no-popover [popover]:not(.popover-open){display:none}
-  html.no-popover .acct-menu.popover-open,html.no-popover .toast.popover-open{display:block}
+  html.no-popover .acct-menu.popover-open{display:block}
   html{overscroll-behavior-y:none}
   button,[role=button],a,.set-row,.fnav-item{touch-action:manipulation}
   html.is-ios input,html.is-ios select,html.is-ios textarea{font-size:var(--fs-lg)}

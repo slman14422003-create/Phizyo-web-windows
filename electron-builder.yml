@@ -1,7 +1,7 @@
 appId: com.phizyo.desktop
 productName: My Phizyo
 copyright: Copyright © 2026 Slman
-artifactName: "MyPhizyo-Setup-${version}-${arch}.${ext}"
+artifactName: "MyPhizyo-Setup-${version}.${ext}"
 
 # Electron 22 = Chromium 108 = the last version that runs on Windows 7 / 8 / 8.1
 # (and it also runs on Windows 10 / 11, 32-bit and 64-bit).
@@ -44,8 +44,9 @@ nsis:
   # Multi-language wizard: it opens in the Windows language (Arabic / Persian / Turkish / French / Spanish / English ...)
   # and shows a language list first, so a user on an English Windows can still choose Arabic.
   # (The earlier single-language setup forced one LCID and could show mixed/English screens.)
+  buildUniversalInstaller: true
   multiLanguageInstaller: true
-  displayLanguageSelector: true
+  displayLanguageSelector: false
   include: build/installer.nsh         # writes the chosen language for the app's first-run setup
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico

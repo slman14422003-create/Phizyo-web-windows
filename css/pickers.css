@@ -1,0 +1,24 @@
+@layer pages{
+  .pk-src{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;pointer-events:none}
+  .pk-btn{width:100%;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface2);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+  .pk-pop{position:fixed;z-index:var(--z-update);margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.28);animation:pk-in .18s ease-out}
+  .pk-pop button{border:0;background:transparent;color:inherit;font:inherit;border-radius:10px;cursor:pointer}
+  .pk-pop button:hover,.pk-pop button:focus-visible{background:var(--surface2)}
+  .pk-pop button:disabled{opacity:.3;pointer-events:none}
+  .pk-menu{display:flex;flex-direction:column;max-height:min(320px,60vh);overflow:auto}
+  .pk-pop .pk-opt{flex:none;min-height:38px;padding:0 14px;text-align:start}
+  .pk-pop .pk-opt.on,.pk-pop .pk-day.on,.pk-pop .pk-act.main{background:var(--accent);color:var(--on-accent)}
+  .pk-cal{width:304px}
+  .pk-head,.pk-foot,.pk-time{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 0}
+  .pk-head span{flex:1;font-weight:700}
+  .pk-pop .pk-nav{width:36px;height:36px;font-size:22px}
+  .pk-num{width:68px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font:inherit;text-align:center}
+  .pk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .pk-grid small{color:var(--muted);padding:4px 0}
+  .pk-pop .pk-day{height:38px}
+  .pk-pop .pk-day.now{box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .pk-pop .pk-act{min-width:64px;min-height:36px;padding:0 12px}
+  @keyframes pk-in{from{opacity:0;transform:translateY(-6px)}}
+  html.no-popover .toast.popover-open{display:flex;align-items:center;gap:12px;animation:none}
+  html.no-popover .toast .toast-msg{white-space:nowrap}
+}

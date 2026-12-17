@@ -1,0 +1,29 @@
+html.desk:root{--bg:light-dark(#F2F2F7,#000000);--surface:light-dark(#FFFFFF,#1C1C1E);--surface2:light-dark(#F7F7FA,#2C2C2E);--line:light-dark(#E3E3E8,#38383A);--ink:light-dark(#1C1C1E,#F2F2F7);--muted:light-dark(#6C6C70,#AEAEB2)}
+html.desk *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.desk .dsk-side{background:var(--surface2);border-inline-end:1px solid var(--line)}
+html.desk .dsk-item{border-radius:12px;color:var(--ink)}
+html.desk .dsk-item:hover{background:var(--line)}
+html.desk .dsk-item.active,html.desk .dsk-nav>.dsk-item.active:hover{background:var(--accent);color:var(--on-accent)}
+html.desk :is(.dh-panel,.set-group,.set-card,.pd-block,.kv,.appointment){border:0;border-radius:16px;background:var(--surface);box-shadow:none}
+html.desk :is(.set-group,.set-card){overflow:hidden}
+html.desk .set-row{border-radius:0;min-height:52px}
+html.desk .set-row+.set-row{border-top:1px solid var(--line)}
+html.desk .dh-panel{padding:18px}
+html.desk .dh-ph h2{font-size:1.25rem;font-weight:700}
+html.desk .dh-act{border:0;border-radius:14px;background:var(--surface);min-height:48px;transition:transform .15s,background-color .15s}
+html.desk .dh-act:hover{background:var(--accent-soft)}
+html.desk :is(.btn,.dh-act,.cal-cell){border-radius:12px}
+html.desk :is(.btn,.dh-act,.dsk-item,.tab,.seg button,.day-pick span):active{transform:scale(.97)}
+html.desk :is(.seg,.tabs){display:flex;gap:2px;padding:3px;border:0;border-radius:12px;background:var(--line)}
+html.desk :is(.seg button,.tab){flex:1;border:0;border-radius:9px;background:transparent;color:var(--ink);transition:background-color .2s,transform .15s}
+html.desk :is(.seg button,.tab):is(.active,[aria-pressed=true],[aria-selected=true]){background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+html.desk .modal .field :is(input,select,textarea),html.desk .modal .field .pk-btn{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+html.desk .modal .field .pk-src{border:0}
+html.desk .modal .field :is(input,select,textarea):focus{border-color:var(--accent)}
+html.desk .modal.is-page .modal-body>*{width:100%;max-width:760px;margin-inline:auto}
+html.desk .modal.is-confirm{border-radius:20px}
+html.desk .day-pick span{border-radius:999px}
+html.desk .win-ctl{position:fixed;z-index:calc(var(--z-nav) + 1);bottom:6px;inset-inline-end:8px;display:flex;gap:4px}
+html.desk .win-ctl button{width:30px;height:26px;border:0;border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer;opacity:.7}
+html.desk .win-ctl button:hover{opacity:1;background:var(--line)}
+html.lite *,html.lite *::before,html.lite *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}

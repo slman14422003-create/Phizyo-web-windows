@@ -107,7 +107,7 @@ const patientAge = (p) => {
   return a != null ? a : p.age ?? "";
 };
 function blank() {
-  return { schemaVersion: SCHEMA, patients: [], cases: [], programs: [], favorites: [], files: [], settings: { theme: "dark", palette: "terracotta", reduceMotion: "system", onboarded: false, lastBackupAt: 0, currency: "\u20AC", language: "ar", clinicName: "", notifications: false, remindLeads: [30], remindMorning: false, remindMorningAt: 480, remindEvening: false, remindEveningAt: 1200, remindNames: false, remindSound: true, recentSearches: [], defaultFee: "", defaultDuration: "", remindTemplate: "" } };
+  return { schemaVersion: SCHEMA, patients: [], cases: [], programs: [], favorites: [], files: [], settings: { theme: "system", palette: "terracotta", reduceMotion: "system", onboarded: false, lastBackupAt: 0, currency: "\u20AC", language: "ar", clinicName: "", notifications: false, remindLeads: [30], remindMorning: false, remindMorningAt: 480, remindEvening: false, remindEveningAt: 1200, remindNames: false, remindSound: true, recentSearches: [], defaultFee: "", defaultDuration: "", remindTemplate: "" } };
 }
 const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 function upgradePatient(p) {

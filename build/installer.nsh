@@ -27,3 +27,27 @@
   Pop $1
   Pop $0
 !macroend
+
+!macro customInit
+  ${ifNot} ${isUpdated}
+    ReadRegStr $R0 HKCU "${INSTALL_REGISTRY_KEY}" InstallLocation
+    ${if} $R0 == ""
+      ReadRegStr $R0 HKLM "${INSTALL_REGISTRY_KEY}" InstallLocation
+    ${endif}
+    ${if} $R0 != ""
+      Exec '"$EXEPATH" --updated'
+      Quit
+    ${endif}
+  ${endif}
+!macroend
+
+!macro customInstallMode
+  ${if} ${isUpdated}
+    ReadRegStr $R0 HKCU "${INSTALL_REGISTRY_KEY}" InstallLocation
+    ${if} $R0 != ""
+      StrCpy $isForceCurrentInstall "1"
+    ${else}
+      StrCpy $isForceMachineInstall "1"
+    ${endif}
+  ${endif}
+!macroend
